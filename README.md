@@ -1,108 +1,102 @@
-🛡️ SafeWrap - Secure Wrapper for SA-MP Functions
+🛡️ SafeWrap - Wrapper Seguro para Funções SA-MP
 
-SafeWrap is a comprehensive include library for SA-MP (San Andreas Multiplayer) that provides safe wrappers around native functions to prevent common errors and improve server stability. Developed by Jhon & Kaique, this library offers enhanced error handling, parameter validation, and debugging capabilities.
+O SafeWrap é uma biblioteca completa para SA-MP (San Andreas Multiplayer) que fornece wrappers seguros em torno das funções nativas para prevenir erros comuns e melhorar a estabilidade do servidor. Desenvolvido por Jhon & Kaique, esta biblioteca oferece tratamento de erros avançado, validação de parâmetros e capacidades de depuração.
 
-✨ Features
+✨ Características Principais
 
-· Error Handling System: Comprehensive error enumeration and tracking system
-· Parameter Validation: Automatic null and range checking for function parameters
-· Safe String Operations: Protected string manipulation with overflow prevention
-· Player Safety Checks: Valid player verification before operations
-· Debugging Tools: Built-in logging and assertion system
-· Memory Safety: Protected file operations and memory access
-· Backward Compatibility: ALS-compatible wrappers that don't break existing code
-
-📦 Installation
-
-1. Download the a_safewrap.inc file
-2. Place it in your pawno/includes directory
-3. Include it in your script:
+· Sistema de Tratamento de Erros: Sistema completo de enumeração e rastreamento de erros
+· Validação de Parâmetros: Verificação automática de valores nulos e intervalos
+· Operações Seguras com Strings: Manipulação protegida de strings com prevenção de overflow
+· Verificações de Segurança: Validação de jogadores antes de operações
+· Ferramentas de Depuração: Sistema de logging e assertions integrado
+· Proteção de Memória: Operações de arquivo e acesso à memória protegidos
+· Compatibilidade: Wrappers compatíveis com ALS que não quebram código existente
 
 ```pawn
 #include <a_safewrap>
 ```
 
-🚀 Quick Start
+🚀 Começo Rápido
 
-Basic Usage
+Uso Básico
 
 ```pawn
 public OnGameModeInit() {
-    Safewrap_Init(); // Initialize the SafeWrap system
+    Safewrap_Init(); // Inicializa o sistema SafeWrap
     
-    // Use safe wrappers instead of native functions
-    SW_SendClientMessageToAll(0xFFFFFFFF, "Server has started with SafeWrap protection!");
+    // Use os wrappers seguros instead das funções nativas
+    SW_SendClientMessageToAll(0xFFFFFFFF, "Servidor iniciado com proteção SafeWrap!");
     return 1;
 }
 ```
 
-Error Handling Example
+Exemplo de Tratamento de Erros
 
 ```pawn
 public OnPlayerConnect(playerid) {
-    new playerName[MAX_PLAYER_NAME];
+    new nomeJogador[MAX_PLAYER_NAME];
     
-    // Safe player name retrieval
-    if(!SW_GetPlayerName(playerid, playerName)) {
-        new error = Safewrap_GetLastError();
-        printf("Failed to get player name: Error %d", error);
+    // Recuperação segura do nome do jogador
+    if(!SW_GetPlayerName(playerid, nomeJogador)) {
+        new erro = Safewrap_GetLastError();
+        printf("Falha ao pegar nome do jogador: Erro %d", erro);
         return 0;
     }
     
-    printf("%s has joined the server", SW_PlayerName(playerid));
+    printf("%s entrou no servidor", SW_PlayerName(playerid));
     return 1;
 }
 ```
 
-Safe String Operations
+Operações Seguras com Strings
 
 ```pawn
-stock SafeWelcomeMessage(playerid, const name[]) {
-    SW_NullCheck(name); // Automatic null check
+stock MensagemBoasVindasSegura(playerid, const nome[]) {
+    SW_NullCheck(nome); // Verificação automática de valor nulo
     
-    new message[128];
-    SW_format(message, sizeof(message), "Welcome, %s! Enjoy your stay.", name);
+    new mensagem[128];
+    SW_format(mensagem, sizeof(mensagem), "Bem-vindo, %s! Aproveite sua estadia.", nome);
     
     if(Safewrap_GetLastError() == SAFEWRAP_ERROR_STRING_OVERFLOW) {
-        SW_SendClientMessage(playerid, 0xFF0000FF, "Welcome! Name was too long to display fully.");
+        SW_SendClientMessage(playerid, 0xFF0000FF, "Bem-vindo! O nome era muito longo para exibir completamente.");
     } else {
-        SW_SendClientMessage(playerid, 0x00FF00FF, message);
+        SW_SendClientMessage(playerid, 0x00FF00FF, mensagem);
     }
 }
 ```
 
-🔧 Configuration
+🔧 Configuração
 
-You can customize SafeWrap behavior with these preprocessor definitions:
+Você pode personalizar o comportamento do SafeWrap com estas definições:
 
 ```pawn
-#define SAFEWRAP_MAX_STRING 1024    // Custom max string size
-#define SAFEWRAP_MAX_PLAYER_NAME 32 // Custom player name length
-#define SAFEWRAP_DEBUG true         // Enable debug mode
+#define SAFEWRAP_MAX_STRING 1024    // Tamanho máximo personalizado para strings
+#define SAFEWRAP_MAX_PLAYER_NAME 32 // Tamanho personalizado para nomes de jogador
+#define SAFEWRAP_DEBUG true         // Ativa modo debug
 ```
 
-📋 API Reference
+📋 Referência da API
 
-Core Functions
+Funções Principais
 
-· Safewrap_Init() - Initialize the SafeWrap system
-· Safewrap_GetLastError() - Get the last error code
-· Safewrap_SetError(error, additional_data) - Manually set an error
-· Safewrap_LogMessage(message[], file[] = "", line = -1) - Log a message
+· Safewrap_Init() - Inicializa o sistema SafeWrap
+· Safewrap_GetLastError() - Obtém o último código de erro
+· Safewrap_SetError(erro, dados_adicionais) - Define um erro manualmente
+· Safewrap_LogMessage(mensagem[], arquivo[] = "", linha = -1) - Registra uma mensagem de log
 
-Utility Macros
+Macros Úteis
 
-· SW_String(str) - Safe string representation
-· SW_PlayerName(playerid) - Safe player name retrieval
-· SW_Log(message) - Log with file and line information
-· SW_Assert(condition, message) - Runtime assertion checking
-· SW_Try(operation) - Error-handled operation block
-· SW_NullCheck(parameter) - Null parameter validation
-· SW_RangeCheck(value, min, max) - Range validation
+· SW_String(texto) - Representação segura de strings
+· SW_PlayerName(playerid) - Obtenção segura de nome de jogador
+· SW_Log(mensagem) - Log com informações de arquivo e linha
+· SW_Assert(condição, mensagem) - Verificação de assertions em tempo de execução
+· SW_Try(operação) - Bloco de operação com tratamento de erro
+· SW_NullCheck(parâmetro) - Validação de parâmetros nulos
+· SW_RangeCheck(valor, mínimo, máximo) - Validação de intervalos
 
-Wrapped Functions
+Funções Protegidas
 
-SafeWrap provides safe versions of common SA-MP functions:
+O SafeWrap fornece versões seguras das funções comuns do SA-MP:
 
 · SW_SetPlayerName, SW_GetPlayerName
 · SW_SendClientMessage, SW_SendClientMessageToAll
@@ -112,63 +106,63 @@ SafeWrap provides safe versions of common SA-MP functions:
 · SW_CallLocalFunction
 · SW_SetTimer
 
-🛡️ Error Codes
+🛡️ Códigos de Erro
 
-The library defines these error types in E_SAFEWRAP_ERROR:
+A biblioteca define estes tipos de erro em E_SAFEWRAP_ERROR:
 
-· SAFEWRAP_ERROR_NONE - No error
-· SAFEWRAP_ERROR_INVALID_PLAYER - Invalid player ID
-· SAFEWRAP_ERROR_INVALID_VEHICLE - Invalid vehicle ID
-· SAFEWRAP_ERROR_STRING_OVERFLOW - String buffer overflow
-· SAFEWRAP_ERROR_NULL_PARAM - Null parameter provided
-· SAFEWRAP_ERROR_RANGE - Value out of valid range
-· And more...
+· SAFEWRAP_ERROR_NONE - Nenhum erro
+· SAFEWRAP_ERROR_INVALID_PLAYER - ID de jogador inválido
+· SAFEWRAP_ERROR_INVALID_VEHICLE - ID de veículo inválido
+· SAFEWRAP_ERROR_STRING_OVERFLOW - Estouro de buffer de string
+· SAFEWRAP_ERROR_NULL_PARAM - Parâmetro nulo fornecido
+· SAFEWRAP_ERROR_RANGE - Valor fora do intervalo válido
+· E muito mais...
 
-🔍 Debugging
+🔍 Depuração
 
-Enable debug mode to get detailed logs:
+Ative o modo debug para logs detalhados:
 
 ```pawn
 #define SAFEWRAP_DEBUG true
 ```
 
-Use assertions to catch problems early:
+Use assertions para detectar problemas cedo:
 
 ```pawn
-SW_Assert(IsPlayerConnected(playerid), "Player must be connected");
+SW_Assert(IsPlayerConnected(playerid), "Jogador deve estar conectado");
 ```
 
-📝 Examples
+📝 Exemplos Práticos
 
-Safe Player Management
+Gerenciamento Seguro de Jogadores
 
 ```pawn
-stock SafeKickWithReason(playerid, const reason[]) {
-    SW_NullCheck(reason);
+stock KickarComRazaoSegura(playerid, const motivo[]) {
+    SW_NullCheck(motivo);
     
     if(!IsPlayerConnected(playerid)) {
         return Safewrap_SetError(SAFEWRAP_ERROR_INVALID_PLAYER, playerid);
     }
     
-    SW_SendClientMessage(playerid, 0xFF0000FF, reason);
-    return Safewrap_KickPlayerSafe(playerid, reason);
+    SW_SendClientMessage(playerid, 0xFF0000FF, motivo);
+    return Safewrap_KickPlayerSafe(playerid, motivo);
 }
 ```
 
-Protected File Operations
+Operações Protegidas com Arquivos
 
 ```pawn
-stock LoadConfigFile(const filename[]) {
-    new File:handle = SW_fopen(filename, "r");
+stock CarregarArquivoConfig(const nomearquivo[]) {
+    new File:handle = SW_fopen(nomearquivo, "r");
     if(!handle) {
-        SW_Log("Failed to open config file");
+        SW_Log("Falha ao abrir arquivo de configuração");
         return 0;
     }
     
-    new line[256];
-    while(SW_fread(handle, line)) {
-        if(Safewrap_IsValidString(line)) {
-            ProcessConfigLine(line);
+    new linha[256];
+    while(SW_fread(handle, linha)) {
+        if(Safewrap_IsValidString(linha)) {
+            ProcessarLinhaConfig(linha);
         }
     }
     
@@ -177,14 +171,10 @@ stock LoadConfigFile(const filename[]) {
 }
 ```
 
-🤝 Contributing
+🤝 Contribuindo
 
-We welcome contributions! Please feel free to submit pull requests or open issues for bugs and feature requests.
+Aceitamos contribuições! Sinta-se à vontade para enviar pull requests ou abrir issues para bugs e solicitações de recursos.
 
-📄 License
+📄 Licença
 
-Copyright (c) 2025 Jhon & Kaique. All rights reserved.
-
-⚠️ Disclaimer
-
-This include is provided as-is. While it significantly improves stability, always test thoroughly in your development environment before deploying to production.
+Copyright (c) 2025 Jhon & Kaique. Todos os direitos reservados.
