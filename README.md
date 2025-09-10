@@ -25,7 +25,7 @@ public OnGameModeInit() {
     Safewrap_Init(); // Inicializa o sistema SafeWrap
     
     // Use os wrappers seguros instead das funções nativas
-    SW_SendClientMessageToAll(0xFFFFFFFF, "Servidor iniciado com proteção SafeWrap!");
+    SW_SendClientMessageToAll(0xFFFFFFFF, "Servidor iniciado com protecak SafeWrap!");
     return 1;
 }
 ```
@@ -155,7 +155,7 @@ Operações Protegidas com Arquivos
 stock CarregarArquivoConfig(const nomearquivo[]) {
     new File:handle = SW_fopen(nomearquivo, "r");
     if(!handle) {
-        SW_Log("Falha ao abrir arquivo de configuração");
+        SW_Log("Falha ao abrir arquivo de configuracao");
         return 0;
     }
     
